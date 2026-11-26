@@ -29,37 +29,28 @@ struct ExerciseRunnerView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                progressHeader
+            ScrollView {
+                VStack(spacing: 16) {
+                    progressHeader
 
-                if let restEndsAt {
-                    restTimerCard(endsAt: restEndsAt)
+                    if let restEndsAt {
+                        restTimerCard(endsAt: restEndsAt)
+                            .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                    }
+
+                    if let currentSet {
+                        currentSetCard(currentSet)
+                    }
+
+                    setChecklist
                 }
-
-                if let currentSet {
-                    currentSetCard(currentSet)
-                }
-
-                setList
-
-                Spacer(minLength: 0)
-
-                Button {
-                    advance()
-                } label: {
-                    Label(
-                        isLastSet ? "Finish \(exerciseName)" : "Done — Next Set",
-                        systemImage: isLastSet ? "flag.checkered" : "checkmark"
-                    )
-                    .font(.title3.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(isLastSet ? .green : .accentColor)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
+                .animation(.easeInOut(duration: 0.2), value: restEndsAt)
             }
-            .padding(16)
             .background(Color(.systemGroupedBackground))
+            .safeAreaInset(edge: .bottom) { primaryButton }
             .navigationTitle(exerciseName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -103,11 +94,14 @@ struct ExerciseRunnerView: View {
         VStack(spacing: 8) {
             HStack {
                 Text("Set \(min(currentIndex + 1, sets.count)) of \(sets.count)")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
                 Spacer()
+                Text(currentSet?.isWarmup == true ? "Warm-up" : "Working")
             }
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(.secondary)
+
             ProgressView(value: Double(currentIndex), total: Double(max(sets.count, 1)))
+                .tint(.accentColor)
         }
     }
 
@@ -116,45 +110,65 @@ struct ExerciseRunnerView: View {
             let remaining = max(0, Int(endsAt.timeIntervalSince(context.date).rounded(.up)))
             let done = remaining == 0
 
-            VStack(spacing: 10) {
+            VStack(spacing: 6) {
                 Text(done ? "REST OVER — GO!" : "RESTING")
                     .font(.caption.weight(.bold))
-                    .tracking(0.8)
+                    .tracking(1)
                     .foregroundStyle(done ? .green : .secondary)
 
                 Text(SetPlanner.formatDuration(remaining))
-                    .font(.system(size: 64, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 72, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(done ? .green : .primary)
+                    .contentTransition(.numericText(countsDown: true))
 
                 ProgressView(
                     value: Double(restTotalSeconds - remaining),
                     total: Double(max(restTotalSeconds, 1))
                 )
                 .tint(done ? .green : .orange)
+                .padding(.horizontal, 20)
 
-                HStack(spacing: 12) {
-                    Button("+30s") { addRest(30) }
-                        .buttonStyle(.bordered)
-                    Button(done ? "Dismiss" : "Skip Rest") { stopRest() }
-                        .buttonStyle(.bordered)
+                HStack(spacing: 10) {
+                    secondaryPill("+30s") { addRest(30) }
+                    secondaryPill(done ? "Dismiss" : "Skip Rest") { stopRest() }
                 }
-                .font(.subheadline.weight(.semibold))
+                .padding(.top, 8)
             }
             .frame(maxWidth: .infinity)
             .padding(18)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(
+                LinearGradient(
+                    colors: [Color(.secondarySystemGroupedBackground), Color.orange.opacity(done ? 0 : 0.06)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ),
+                in: RoundedRectangle(cornerRadius: 22, style: .continuous)
+            )
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
     }
 
+    private func secondaryPill(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 18)
+                .padding(.vertical, 9)
+                .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Color.accentColor)
+    }
+
     private func currentSetCard(_ set: PlannedSet) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 4) {
             Text(kindLabel(set.kind))
                 .font(.caption.weight(.bold))
-                .tracking(0.8)
-                .foregroundStyle(set.isWarmup ? .orange : .accentColor)
+                .tracking(1)
+                .foregroundStyle(set.isWarmup ? Color.orange : Color.accentColor)
 
             Text(WeightFormatter.format(set.weight, unit: unit))
-                .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                .font(.system(size: 46, weight: .bold, design: .rounded).monospacedDigit())
 
             HStack(spacing: 8) {
                 Text(set.repsDisplay)
@@ -162,37 +176,89 @@ struct ExerciseRunnerView: View {
                 if set.isWarmup {
                     Text(set.loadLabel)
                         .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 8)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 9)
                         .padding(.vertical, 3)
                         .background(Color(.tertiarySystemFill), in: Capsule())
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(20)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .padding(.vertical, 20)
+        .padding(.horizontal, 18)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
-    private var setList: some View {
-        ScrollView {
-            VStack(spacing: 6) {
-                ForEach(Array(sets.enumerated()), id: \.offset) { idx, set in
-                    HStack {
-                        Image(systemName: idx < currentIndex ? "checkmark.circle.fill" : (idx == currentIndex ? "circle.inset.filled" : "circle"))
-                            .foregroundStyle(idx < currentIndex ? .green : (idx == currentIndex ? Color.accentColor : .secondary))
-                        Text(set.isWarmup ? "Warm-up · \(set.loadLabel)" : "Working set")
-                            .font(.subheadline)
-                        Spacer()
-                        Text("\(WeightFormatter.format(set.weight, unit: unit)) × \(set.reps.map(String.init) ?? set.repsText ?? "")")
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                    }
-                    .opacity(idx < currentIndex ? 0.55 : 1)
+    private var setChecklist: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(sets.enumerated()), id: \.offset) { idx, set in
+                let isDone = idx < currentIndex
+                let isCurrent = idx == currentIndex
+
+                HStack(spacing: 12) {
+                    statusIcon(isDone: isDone, isCurrent: isCurrent)
+
+                    Text(set.isWarmup ? "Warm-up · \(set.loadLabel)" : "Working set")
+                        .font(.subheadline.weight(isCurrent ? .semibold : .regular))
+                        .foregroundStyle(isDone ? .secondary : .primary)
+
+                    Spacer()
+
+                    Text("\(WeightFormatter.format(set.weight)) × \(set.reps.map(String.init) ?? set.repsText ?? "")")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 10)
+
+                if idx < sets.count - 1 {
+                    Divider().padding(.leading, 34)
                 }
             }
-            .padding(14)
         }
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func statusIcon(isDone: Bool, isCurrent: Bool) -> some View {
+        if isDone {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+                .font(.title3)
+        } else if isCurrent {
+            Image(systemName: "record.circle.fill")
+                .foregroundStyle(Color.accentColor)
+                .font(.title3)
+        } else {
+            Image(systemName: "circle")
+                .foregroundStyle(Color(.tertiaryLabel))
+                .font(.title3)
+        }
+    }
+
+    private var primaryButton: some View {
+        Button {
+            advance()
+        } label: {
+            Label(
+                isLastSet ? "Finish \(exerciseName)" : "Done — Next Set",
+                systemImage: isLastSet ? "flag.checkered" : "checkmark"
+            )
+            .font(.title3.weight(.semibold))
+            .frame(maxWidth: .infinity)
+            .frame(height: 58)
+            .foregroundStyle(.white)
+            .background(
+                isLastSet ? Color.green : Color.accentColor,
+                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+            )
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 8)
+        .background(Color(.systemGroupedBackground))
     }
 
     // MARK: - Actions
