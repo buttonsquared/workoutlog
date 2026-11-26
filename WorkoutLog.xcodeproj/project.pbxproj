@@ -1,0 +1,633 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* WorkoutLogApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* WorkoutLogApp.swift */; };
+		A10000020000000000000001 /* DomainTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* DomainTypes.swift */; };
+		A10000030000000000000001 /* WeightFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* WeightFormatter.swift */; };
+		A10000040000000000000001 /* ProgressionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000001 /* ProgressionEngine.swift */; };
+		A10000050000000000000001 /* ScheduleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000050000000000000001 /* ScheduleEngine.swift */; };
+		A10000060000000000000001 /* WorkoutProgram.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000060000000000000001 /* WorkoutProgram.swift */; };
+		A10000070000000000000001 /* WorkoutTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000070000000000000001 /* WorkoutTemplate.swift */; };
+		A10000080000000000000001 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000001 /* Exercise.swift */; };
+		A10000090000000000000001 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* WorkoutSession.swift */; };
+		A10000100000000000000001 /* ExerciseLogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000001 /* ExerciseLogEntry.swift */; };
+		A10000110000000000000001 /* ProgramSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000001 /* ProgramSeeder.swift */; };
+		A10000120000000000000001 /* WorkoutSessionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000120000000000000001 /* WorkoutSessionService.swift */; };
+		A10000130000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000130000000000000001 /* ContentView.swift */; };
+		A10000140000000000000001 /* WeekdayPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000140000000000000001 /* WeekdayPickerView.swift */; };
+		A10000150000000000000001 /* WeightOverrideSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000150000000000000001 /* WeightOverrideSheet.swift */; };
+		A10000160000000000000001 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000160000000000000001 /* TodayView.swift */; };
+		A10000170000000000000001 /* ActiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000170000000000000001 /* ActiveWorkoutView.swift */; };
+		A10000180000000000000001 /* ProgramView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000180000000000000001 /* ProgramView.swift */; };
+		A10000190000000000000001 /* WorkoutTemplateEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000190000000000000001 /* WorkoutTemplateEditorView.swift */; };
+		A10000200000000000000001 /* ExerciseEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000200000000000000001 /* ExerciseEditorSheet.swift */; };
+		A10000210000000000000001 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000210000000000000001 /* HistoryView.swift */; };
+		A10000220000000000000001 /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000220000000000000001 /* SessionDetailView.swift */; };
+		A10000230000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000230000000000000001 /* Assets.xcassets */; };
+		A10000240000000000000001 /* TemplateExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000240000000000000001 /* TemplateExercise.swift */; };
+		A20000010000000000000001 /* ProgressionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* ProgressionEngineTests.swift */; };
+		A20000020000000000000001 /* ScheduleEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* ScheduleEngineTests.swift */; };
+		A20000030000000000000001 /* SharedExerciseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* SharedExerciseTests.swift */; };
+		A10000250000000000000001 /* SetPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000250000000000000001 /* SetPlan.swift */; };
+		A10000260000000000000001 /* RestAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000260000000000000001 /* RestAlarm.swift */; };
+		A10000270000000000000001 /* ExerciseRunnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000270000000000000001 /* ExerciseRunnerView.swift */; };
+		A20000040000000000000001 /* SetPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000040000000000000001 /* SetPlanTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C20000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000010000000000000001;
+			remoteInfo = WorkoutLog;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B00000010000000000000001 /* WorkoutLog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WorkoutLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00000020000000000000001 /* WorkoutLogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutLogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000001 /* WorkoutLogApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLogApp.swift; sourceTree = "<group>"; };
+		B10000020000000000000001 /* DomainTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainTypes.swift; sourceTree = "<group>"; };
+		B10000030000000000000001 /* WeightFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightFormatter.swift; sourceTree = "<group>"; };
+		B10000040000000000000001 /* ProgressionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionEngine.swift; sourceTree = "<group>"; };
+		B10000050000000000000001 /* ScheduleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEngine.swift; sourceTree = "<group>"; };
+		B10000060000000000000001 /* WorkoutProgram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutProgram.swift; sourceTree = "<group>"; };
+		B10000070000000000000001 /* WorkoutTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplate.swift; sourceTree = "<group>"; };
+		B10000080000000000000001 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exercise.swift; sourceTree = "<group>"; };
+		B10000090000000000000001 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		B10000100000000000000001 /* ExerciseLogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseLogEntry.swift; sourceTree = "<group>"; };
+		B10000110000000000000001 /* ProgramSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramSeeder.swift; sourceTree = "<group>"; };
+		B10000120000000000000001 /* WorkoutSessionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionService.swift; sourceTree = "<group>"; };
+		B10000130000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000140000000000000001 /* WeekdayPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekdayPickerView.swift; sourceTree = "<group>"; };
+		B10000150000000000000001 /* WeightOverrideSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightOverrideSheet.swift; sourceTree = "<group>"; };
+		B10000160000000000000001 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		B10000170000000000000001 /* ActiveWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveWorkoutView.swift; sourceTree = "<group>"; };
+		B10000180000000000000001 /* ProgramView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramView.swift; sourceTree = "<group>"; };
+		B10000190000000000000001 /* WorkoutTemplateEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplateEditorView.swift; sourceTree = "<group>"; };
+		B10000200000000000000001 /* ExerciseEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseEditorSheet.swift; sourceTree = "<group>"; };
+		B10000210000000000000001 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		B10000220000000000000001 /* SessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDetailView.swift; sourceTree = "<group>"; };
+		B10000230000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000240000000000000001 /* TemplateExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateExercise.swift; sourceTree = "<group>"; };
+		B20000010000000000000001 /* ProgressionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionEngineTests.swift; sourceTree = "<group>"; };
+		B20000020000000000000001 /* ScheduleEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEngineTests.swift; sourceTree = "<group>"; };
+		B20000030000000000000001 /* SharedExerciseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedExerciseTests.swift; sourceTree = "<group>"; };
+		B10000250000000000000001 /* SetPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetPlan.swift; sourceTree = "<group>"; };
+		B10000260000000000000001 /* RestAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestAlarm.swift; sourceTree = "<group>"; };
+		B10000270000000000000001 /* ExerciseRunnerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseRunnerView.swift; sourceTree = "<group>"; };
+		B20000040000000000000001 /* SetPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetPlanTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F20000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000010000000000000001 /* WorkoutLog */,
+				G20000010000000000000001 /* WorkoutLogTests */,
+				G00000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B00000010000000000000001 /* WorkoutLog.app */,
+				B00000020000000000000001 /* WorkoutLogTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G10000010000000000000001 /* WorkoutLog */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* WorkoutLogApp.swift */,
+				G10000020000000000000001 /* Core */,
+				G10000030000000000000001 /* Models */,
+				G10000040000000000000001 /* Services */,
+				G10000050000000000000001 /* Views */,
+				B10000230000000000000001 /* Assets.xcassets */,
+			);
+			path = WorkoutLog;
+			sourceTree = "<group>";
+		};
+		G10000020000000000000001 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				B10000020000000000000001 /* DomainTypes.swift */,
+				B10000030000000000000001 /* WeightFormatter.swift */,
+				B10000040000000000000001 /* ProgressionEngine.swift */,
+				B10000050000000000000001 /* ScheduleEngine.swift */,
+				B10000250000000000000001 /* SetPlan.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		G10000030000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000060000000000000001 /* WorkoutProgram.swift */,
+				B10000070000000000000001 /* WorkoutTemplate.swift */,
+				B10000080000000000000001 /* Exercise.swift */,
+				B10000240000000000000001 /* TemplateExercise.swift */,
+				B10000090000000000000001 /* WorkoutSession.swift */,
+				B10000100000000000000001 /* ExerciseLogEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G10000040000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000110000000000000001 /* ProgramSeeder.swift */,
+				B10000120000000000000001 /* WorkoutSessionService.swift */,
+				B10000260000000000000001 /* RestAlarm.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G10000050000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10000130000000000000001 /* ContentView.swift */,
+				G10000060000000000000001 /* Components */,
+				G10000070000000000000001 /* Today */,
+				G10000080000000000000001 /* Program */,
+				G10000090000000000000001 /* History */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G10000060000000000000001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B10000140000000000000001 /* WeekdayPickerView.swift */,
+				B10000150000000000000001 /* WeightOverrideSheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		G10000070000000000000001 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				B10000160000000000000001 /* TodayView.swift */,
+				B10000170000000000000001 /* ActiveWorkoutView.swift */,
+				B10000270000000000000001 /* ExerciseRunnerView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		G10000080000000000000001 /* Program */ = {
+			isa = PBXGroup;
+			children = (
+				B10000180000000000000001 /* ProgramView.swift */,
+				B10000190000000000000001 /* WorkoutTemplateEditorView.swift */,
+				B10000200000000000000001 /* ExerciseEditorSheet.swift */,
+			);
+			path = Program;
+			sourceTree = "<group>";
+		};
+		G10000090000000000000001 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				B10000210000000000000001 /* HistoryView.swift */,
+				B10000220000000000000001 /* SessionDetailView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		G20000010000000000000001 /* WorkoutLogTests */ = {
+			isa = PBXGroup;
+			children = (
+				B20000010000000000000001 /* ProgressionEngineTests.swift */,
+				B20000020000000000000001 /* ScheduleEngineTests.swift */,
+				B20000030000000000000001 /* SharedExerciseTests.swift */,
+				B20000040000000000000001 /* SetPlanTests.swift */,
+			);
+			path = WorkoutLogTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000010000000000000001 /* WorkoutLog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H10000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLog" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				F10000010000000000000001 /* Frameworks */,
+				R10000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WorkoutLog;
+			productName = WorkoutLog;
+			productReference = B00000010000000000000001 /* WorkoutLog.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E20000010000000000000001 /* WorkoutLogTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H20000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLogTests" */;
+			buildPhases = (
+				S20000010000000000000001 /* Sources */,
+				F20000010000000000000001 /* Frameworks */,
+				R20000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T20000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = WorkoutLogTests;
+			productName = WorkoutLogTests;
+			productReference = B00000020000000000000001 /* WorkoutLogTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E10000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E20000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = E10000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = H00000010000000000000001 /* Build configuration list for PBXProject "WorkoutLog" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G00000010000000000000001;
+			productRefGroup = G00000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000010000000000000001 /* WorkoutLog */,
+				E20000010000000000000001 /* WorkoutLogTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000230000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		R20000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* WorkoutLogApp.swift in Sources */,
+				A10000020000000000000001 /* DomainTypes.swift in Sources */,
+				A10000030000000000000001 /* WeightFormatter.swift in Sources */,
+				A10000040000000000000001 /* ProgressionEngine.swift in Sources */,
+				A10000050000000000000001 /* ScheduleEngine.swift in Sources */,
+				A10000270000000000000001 /* ExerciseRunnerView.swift in Sources */,
+				A10000260000000000000001 /* RestAlarm.swift in Sources */,
+				A10000250000000000000001 /* SetPlan.swift in Sources */,
+				A10000060000000000000001 /* WorkoutProgram.swift in Sources */,
+				A10000070000000000000001 /* WorkoutTemplate.swift in Sources */,
+				A10000080000000000000001 /* Exercise.swift in Sources */,
+				A10000240000000000000001 /* TemplateExercise.swift in Sources */,
+				A10000090000000000000001 /* WorkoutSession.swift in Sources */,
+				A10000100000000000000001 /* ExerciseLogEntry.swift in Sources */,
+				A10000110000000000000001 /* ProgramSeeder.swift in Sources */,
+				A10000120000000000000001 /* WorkoutSessionService.swift in Sources */,
+				A10000130000000000000001 /* ContentView.swift in Sources */,
+				A10000140000000000000001 /* WeekdayPickerView.swift in Sources */,
+				A10000150000000000000001 /* WeightOverrideSheet.swift in Sources */,
+				A10000160000000000000001 /* TodayView.swift in Sources */,
+				A10000170000000000000001 /* ActiveWorkoutView.swift in Sources */,
+				A10000180000000000000001 /* ProgramView.swift in Sources */,
+				A10000190000000000000001 /* WorkoutTemplateEditorView.swift in Sources */,
+				A10000200000000000000001 /* ExerciseEditorSheet.swift in Sources */,
+				A10000210000000000000001 /* HistoryView.swift in Sources */,
+				A10000220000000000000001 /* SessionDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		S20000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000010000000000000001 /* ProgressionEngineTests.swift in Sources */,
+				A20000020000000000000001 /* ScheduleEngineTests.swift in Sources */,
+				A20000030000000000000001 /* SharedExerciseTests.swift in Sources */,
+				A20000040000000000000001 /* SetPlanTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		T20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000010000000000000001 /* WorkoutLog */;
+			targetProxy = C20000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		K00000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		K00000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		K10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 7F383276VW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Workout Log";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		K10000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 7F383276VW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Workout Log";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		K20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7F383276VW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorkoutLog.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WorkoutLog";
+			};
+			name = Debug;
+		};
+		K20000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7F383276VW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorkoutLog.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WorkoutLog";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		H00000010000000000000001 /* Build configuration list for PBXProject "WorkoutLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K00000010000000000000001 /* Debug */,
+				K00000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H10000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K10000010000000000000001 /* Debug */,
+				K10000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H20000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLogTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K20000010000000000000001 /* Debug */,
+				K20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D00000010000000000000001 /* Project object */;
+}
