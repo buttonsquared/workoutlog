@@ -85,24 +85,25 @@ struct TodayView: View {
                     HStack(spacing: 8) {
                         Text(completedToday ? "UP NEXT" : "NEXT WORKOUT")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(.secondary)
-                            .tracking(0.8)
+                            .foregroundStyle(Color.accentColor)
+                            .tracking(1)
 
-                        if let missedDate {
-                            Label(
-                                "Carried over from \(missedDate.formatted(.dateTime.weekday(.abbreviated)))",
-                                systemImage: "arrow.uturn.forward.circle.fill"
-                            )
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.orange)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(.orange.opacity(0.14), in: Capsule())
-                        }
                     }
 
                     Text(template.name)
                         .font(.title.bold())
+
+                    if let missedDate {
+                        Label(
+                            "Carried over from \(missedDate.formatted(.dateTime.weekday(.abbreviated)))",
+                            systemImage: "arrow.uturn.forward.circle.fill"
+                        )
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(.orange.opacity(0.14), in: Capsule())
+                    }
 
                     if completedToday {
                         Label("Workout logged today", systemImage: "checkmark.circle.fill")
@@ -159,34 +160,36 @@ struct TodayView: View {
             } else {
                 Divider()
 
-                VStack(spacing: 10) {
-                    ForEach(exercises) { exercise in
+                VStack(spacing: 0) {
+                    ForEach(Array(exercises.enumerated()), id: \.element.id) { idx, exercise in
                         let prescription = exercise.prescription(on: referenceDate, program: program)
                         let unit = exercise.effectiveUnit(program: program)
+                        let warmups = exercise.warmupSteps.count
 
-                        HStack(alignment: .firstTextBaseline) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(exercise.name)
-                                        .font(.body.weight(.medium))
-                                    if !exercise.setsRepsLabel.isEmpty {
-                                        Text(exercise.setsRepsLabel)
-                                            .font(.caption.weight(.semibold))
-                                            .foregroundStyle(.secondary)
-                                            .padding(.horizontal, 6)
-                                            .padding(.vertical, 2)
-                                            .background(Color(.tertiarySystemFill), in: Capsule())
-                                    }
-                                }
-                                Text(prescription.reason.description(unit: unit))
+                        HStack(alignment: .center, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(exercise.name)
+                                    .font(.body.weight(.semibold))
+                                Text([exercise.setsRepsLabel, warmups == 0 ? nil : "\(warmups) warm-up\(warmups == 1 ? "" : "s")"]
+                                    .compactMap { $0 }
+                                    .filter { !$0.isEmpty }
+                                    .joined(separator: " · "))
                                     .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                Text(prescription.reason.description(unit: unit))
+                                    .font(.caption.weight(.medium))
                                     .foregroundStyle(reasonColor(prescription.reason))
                             }
 
                             Spacer()
 
                             Text(WeightFormatter.format(prescription.weight, unit: unit))
-                                .font(.headline.monospacedDigit())
+                                .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
+                        }
+                        .padding(.vertical, 10)
+
+                        if idx < exercises.count - 1 {
+                            Divider()
                         }
                     }
                 }
@@ -195,16 +198,18 @@ struct TodayView: View {
                     activeTemplate = template
                 } label: {
                     Label("Start \(template.name)", systemImage: "play.fill")
-                        .font(.headline)
+                        .font(.title3.weight(.semibold))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                        .frame(height: 58)
+                        .foregroundStyle(.white)
+                        .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.plain)
                 .padding(.top, 4)
             }
         }
         .padding(18)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private var emptyTemplatesCard: some View {
@@ -225,7 +230,7 @@ struct TodayView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(24)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private var upcomingScheduleCard: some View {
@@ -244,39 +249,46 @@ struct TodayView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                VStack(spacing: 8) {
-                    ForEach(upcomingSlots) { slot in
+                VStack(spacing: 0) {
+                    ForEach(Array(upcomingSlots.enumerated()), id: \.element.id) { idx, slot in
                         HStack(spacing: 12) {
+                            Image(systemName: slot.isToday ? "record.circle.fill" : "circle")
+                                .font(.title3)
+                                .foregroundStyle(slot.isToday ? Color.accentColor : Color(.tertiaryLabel))
+
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(slot.isToday ? "Today" : slot.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
-                                    .font(.subheadline.weight(slot.isToday ? .bold : .medium))
+                                    .font(.subheadline.weight(slot.isToday ? .semibold : .regular))
                                 if slot.isCarriedOver {
                                     Text("Carried over")
                                         .font(.caption2.weight(.semibold))
                                         .foregroundStyle(.orange)
                                 }
                             }
-                            .frame(width: 110, alignment: .leading)
+
+                            Spacer()
 
                             Text(slot.template.name)
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
+                                .padding(.vertical, 4)
                                 .background(
-                                    slot.isToday ? Color.accentColor.opacity(0.16) : Color(.tertiarySystemFill),
+                                    slot.isToday ? Color.accentColor.opacity(0.14) : Color(.tertiarySystemFill),
                                     in: Capsule()
                                 )
                                 .foregroundStyle(slot.isToday ? Color.accentColor : Color.primary)
-
-                            Spacer()
                         }
-                        .padding(.vertical, 2)
+                        .padding(.vertical, 9)
+
+                        if idx < upcomingSlots.count - 1 {
+                            Divider().padding(.leading, 34)
+                        }
                     }
                 }
             }
         }
         .padding(18)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func lastWorkoutCard(session: WorkoutSession) -> some View {
@@ -286,7 +298,10 @@ struct TodayView: View {
                 .foregroundStyle(.secondary)
                 .tracking(0.8)
 
-            HStack {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.green)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(session.templateName)
                         .font(.headline)
@@ -301,7 +316,7 @@ struct TodayView: View {
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func slotDateLabel(_ slot: ScheduledWorkoutSlot) -> String {
