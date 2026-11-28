@@ -21,75 +21,39 @@ struct WorkoutTemplateEditorView: View {
 
     var body: some View {
         List {
-            Section("Workout Day Name") {
+            Section {
                 TextField("Workout Name", text: $template.name)
+                    .font(.title3.weight(.semibold))
+                    .padding(.vertical, 4)
                     .onChange(of: template.name) { _, _ in
                         try? modelContext.save()
                     }
+            } header: {
+                sectionHeader("Workout Day Name")
             }
 
             Section {
                 let entries = template.orderedEntries
                 if entries.isEmpty {
-                    Text("No exercises on \(template.name) yet. Add an existing exercise or create a new one below.")
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        Image(systemName: "circle.dashed")
+                            .font(.title3)
+                            .foregroundStyle(Color(.tertiaryLabel))
+                        Text("No exercises on \(template.name) yet. Add an existing exercise or create a new one below.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 4)
                 } else {
-                    ForEach(entries) { entry in
+                    ForEach(Array(entries.enumerated()), id: \.element.id) { idx, entry in
                         if let exercise = entry.exercise {
-                            let prescription = exercise.prescription(on: Date(), program: program)
-                            let unit = exercise.effectiveUnit(program: program)
-                            let assignedCount = exercise.assignedTemplates.count
-
-                            HStack(alignment: .center) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 6) {
-                                        Text(exercise.name)
-                                            .font(.headline)
-                                            .foregroundStyle(.primary)
-                                        if !exercise.setsRepsLabel.isEmpty {
-                                            Text(exercise.setsRepsLabel)
-                                                .font(.caption.weight(.semibold))
-                                                .foregroundStyle(.secondary)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 2)
-                                                .background(Color(.tertiarySystemFill), in: Capsule())
-                                        }
-                                    }
-
-                                    HStack(spacing: 6) {
-                                        Text(exercise.ruleSummary(program: program))
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-
-                                        if assignedCount > 1 {
-                                            Text(exercise.isAssignedToAllDays(in: program) ? "Every Day" : "Shared · \(assignedCount) days")
-                                                .font(.caption2.weight(.semibold))
-                                                .foregroundStyle(Color.accentColor)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 1)
-                                                .background(Color.accentColor.opacity(0.14), in: Capsule())
-                                        }
-                                    }
+                            exerciseRow(exercise, number: idx + 1, showChevron: !isReordering)
+                                .contentShape(Rectangle())
+                                .onTapGesture {
+                                    guard !isReordering else { return }
+                                    editingExercise = exercise
                                 }
-
-                                Spacer()
-
-                                VStack(alignment: .trailing, spacing: 2) {
-                                    Text(WeightFormatter.format(prescription.weight, unit: unit))
-                                        .font(.headline.monospacedDigit())
-                                        .foregroundStyle(.primary)
-                                    Text("Next target")
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .padding(.vertical, 2)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                guard !isReordering else { return }
-                                editingExercise = exercise
-                            }
-                            .accessibilityAddTraits(.isButton)
+                                .accessibilityAddTraits(.isButton)
                         }
                     }
                     .onDelete(perform: removeEntries)
@@ -101,23 +65,26 @@ struct WorkoutTemplateEditorView: View {
                         showAddExistingSheet = true
                     } label: {
                         Label("Add Existing Exercise", systemImage: "plus.circle.fill")
+                            .font(.body.weight(.semibold))
                     }
 
                     Button {
                         showCreateExercise = true
                     } label: {
                         Label("Create New Exercise", systemImage: "square.and.pencil")
+                            .font(.body.weight(.semibold))
                     }
                 } else {
                     Button {
                         showCreateExercise = true
                     } label: {
                         Label("Add Exercise", systemImage: "plus.circle.fill")
+                            .font(.body.weight(.semibold))
                     }
                 }
             } header: {
                 HStack {
-                    Text("Exercises")
+                    sectionHeader("Exercises")
                     Spacer()
                     if template.orderedEntries.count > 1 || isReordering {
                         Button {
@@ -138,6 +105,8 @@ struct WorkoutTemplateEditorView: View {
                 Text("Press and drag an exercise (or tap Reorder) to change the order for \(template.name). Removing an exercise here only takes it off \(template.name) — it stays in your program and on any other days.")
             }
         }
+        .listStyle(.insetGrouped)
+        .listSectionSpacing(20)
         .environment(\.editMode, $editMode)
         .navigationTitle(template.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -162,6 +131,72 @@ struct WorkoutTemplateEditorView: View {
         .sheet(item: $editingExercise) { exercise in
             ExerciseEditorSheet(program: program, template: template, exercise: exercise)
         }
+    }
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title.uppercased())
+            .font(.caption.weight(.bold))
+            .tracking(1)
+            .foregroundStyle(.secondary)
+    }
+
+    private func exerciseRow(_ exercise: Exercise, number: Int, showChevron: Bool) -> some View {
+        let prescription = exercise.prescription(on: Date(), program: program)
+        let unit = exercise.effectiveUnit(program: program)
+        let assignedCount = exercise.assignedTemplates.count
+
+        return HStack(spacing: 12) {
+            Text("\(number)")
+                .font(.subheadline.weight(.bold).monospacedDigit())
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 28, height: 28)
+                .background(Color.accentColor.opacity(0.14), in: Circle())
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(exercise.name)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text(exerciseDetail(exercise))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if assignedCount > 1 {
+                    Text(exercise.isAssignedToAllDays(in: program) ? "Every Day" : "Shared · \(assignedCount) days")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(Color.accentColor)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.accentColor.opacity(0.14), in: Capsule())
+                }
+            }
+
+            Spacer()
+
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(WeightFormatter.format(prescription.weight, unit: unit))
+                    .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
+                    .foregroundStyle(.primary)
+                Text("Next target")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color(.tertiaryLabel))
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func exerciseDetail(_ exercise: Exercise) -> String {
+        var parts: [String] = []
+        if !exercise.setsRepsLabel.isEmpty { parts.append(exercise.setsRepsLabel) }
+        parts.append(exercise.ruleSummary(program: program))
+        let warmups = exercise.warmupSteps.count
+        if warmups > 0 { parts.append("\(warmups) warm-up\(warmups == 1 ? "" : "s")") }
+        parts.append("Rest \(SetPlanner.formatDuration(exercise.restSeconds))")
+        return parts.joined(separator: " · ")
     }
 
     private func removeEntries(at offsets: IndexSet) {
@@ -201,8 +236,15 @@ private struct AddExistingExerciseSheet: View {
         NavigationStack {
             List {
                 if availableExercises.isEmpty {
-                    Text("Every exercise in your program is already on \(template.name).")
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(.green)
+                        Text("Every exercise in your program is already on \(template.name).")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 4)
                 } else {
                     ForEach(availableExercises) { exercise in
                         let prescription = exercise.prescription(on: Date(), program: program)
@@ -212,22 +254,18 @@ private struct AddExistingExerciseSheet: View {
                             program.assign(exercise, to: template, in: modelContext)
                             try? modelContext.save()
                         } label: {
-                            HStack {
+                            HStack(spacing: 12) {
+                                Image(systemName: "plus.circle.fill")
+                                    .foregroundStyle(Color.accentColor)
+                                    .font(.title2)
+
                                 VStack(alignment: .leading, spacing: 3) {
-                                    HStack(spacing: 6) {
-                                        Text(exercise.name)
-                                            .font(.headline)
-                                            .foregroundStyle(.primary)
-                                        if !exercise.setsRepsLabel.isEmpty {
-                                            Text(exercise.setsRepsLabel)
-                                                .font(.caption.weight(.semibold))
-                                                .foregroundStyle(.secondary)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 2)
-                                                .background(Color(.tertiarySystemFill), in: Capsule())
-                                        }
-                                    }
-                                    Text(exercise.ruleSummary(program: program))
+                                    Text(exercise.name)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                    Text([exercise.setsRepsLabel, exercise.ruleSummary(program: program)]
+                                        .filter { !$0.isEmpty }
+                                        .joined(separator: " · "))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -235,19 +273,16 @@ private struct AddExistingExerciseSheet: View {
                                 Spacer()
 
                                 Text(WeightFormatter.format(prescription.weight, unit: unit))
-                                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                                    .foregroundStyle(.secondary)
-
-                                Image(systemName: "plus.circle.fill")
-                                    .foregroundStyle(Color.accentColor)
-                                    .font(.title3)
+                                    .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
                             }
+                            .padding(.vertical, 4)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("Add to \(template.name)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
