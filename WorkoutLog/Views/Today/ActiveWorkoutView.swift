@@ -35,22 +35,20 @@ struct ActiveWorkoutView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                progressHeader
+            ScrollView {
+                VStack(spacing: 16) {
+                    progressHeader
 
-                ScrollView {
-                    LazyVStack(spacing: 14) {
-                        ForEach(drafts.indices, id: \.self) { index in
-                            exerciseCard(for: index)
-                        }
+                    ForEach(drafts.indices, id: \.self) { index in
+                        exerciseCard(for: index)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 14)
                 }
-                .background(Color(.systemGroupedBackground))
-
-                finishFooter
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
             }
+            .background(Color(.systemGroupedBackground))
+            .safeAreaInset(edge: .bottom) { finishFooter }
             .navigationTitle(template.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -120,52 +118,47 @@ struct ActiveWorkoutView: View {
         }
     }
 
+    // MARK: - Header
+
     private var progressHeader: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("\(ratedCount) of \(drafts.count) exercises rated")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                Text("\(ratedCount) of \(drafts.count) rated")
                 Spacer()
                 TimelineView(.periodic(from: startedAt, by: 30)) { context in
                     let minutes = max(0, Int(context.date.timeIntervalSince(startedAt)) / 60)
-                    Label("\(minutes)m", systemImage: "timer")
-                        .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                    Label("\(minutes) min", systemImage: "timer")
+                        .monospacedDigit()
                 }
             }
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(.secondary)
 
             ProgressView(value: Double(ratedCount), total: Double(max(drafts.count, 1)))
                 .tint(allRated ? .green : .accentColor)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(Color(.secondarySystemGroupedBackground))
     }
+
+    // MARK: - Exercise Card
 
     @ViewBuilder
     private func exerciseCard(for index: Int) -> some View {
         let draft = drafts[index]
 
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 8) {
-                        Text(draft.exercise.name)
-                            .font(.headline)
-                        if !draft.exercise.setsRepsLabel.isEmpty {
-                            Text(draft.exercise.setsRepsLabel)
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 2)
-                                .background(Color(.tertiarySystemFill), in: Capsule())
-                        }
-                    }
+        VStack(spacing: 16) {
+            // Title row
+            HStack(alignment: .top, spacing: 12) {
+                statusIcon(for: draft)
 
-                    Text(draft.prescriptionReason.description(unit: draft.unit))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(draft.exercise.name)
+                        .font(.headline)
+                    Text(subtitle(for: draft))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    Text(draft.prescriptionReason.description(unit: draft.unit))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(reasonColor(draft.prescriptionReason))
                 }
 
                 Spacer()
@@ -174,89 +167,57 @@ struct ActiveWorkoutView: View {
                     editingExercise = draft.exercise
                 } label: {
                     Image(systemName: "slider.horizontal.3")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .padding(8)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.accentColor)
+                        .frame(width: 36, height: 36)
                         .background(Color(.tertiarySystemFill), in: Circle())
                 }
-                .accessibilityLabel("Edit \(draft.exercise.name) progression rule")
+                .buttonStyle(.plain)
+                .accessibilityLabel("Edit \(draft.exercise.name) settings")
             }
 
-            // Weight target & fast inline override bar
+            // Weight with inline -/+ override
             HStack(spacing: 12) {
-                Button {
+                stepButton(systemImage: "minus") {
                     drafts[index].actualWeight = max(0, drafts[index].actualWeight - draft.roundingIncrement)
-                } label: {
-                    Image(systemName: "minus")
-                        .font(.headline)
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.bordered)
-                .clipShape(Circle())
 
                 Button {
                     weightOverrideIndex = index
                 } label: {
                     VStack(spacing: 2) {
                         Text(WeightFormatter.format(draft.actualWeight, unit: draft.unit))
-                            .font(.title2.bold().monospacedDigit())
+                            .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
                             .foregroundStyle(.primary)
-
                         if draft.isOverridden {
-                            Text("Overridden · target \(WeightFormatter.format(draft.prescribedWeight, unit: draft.unit))")
-                                .font(.caption2.weight(.medium))
-                                .foregroundStyle(.blue)
+                            Text("Target \(WeightFormatter.format(draft.prescribedWeight, unit: draft.unit))")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(Color.accentColor)
                         } else {
-                            Text("Tap to edit weight")
+                            Text("Tap to edit")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
-                    .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
 
-                Button {
+                stepButton(systemImage: "plus") {
                     drafts[index].actualWeight += draft.roundingIncrement
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.headline)
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.bordered)
-                .clipShape(Circle())
             }
 
             goButton(for: index)
 
-            // 3-Way Rating Buttons
+            // Rating
             HStack(spacing: 8) {
-                outcomeButton(
-                    index: index,
-                    outcome: .wentWell,
-                    title: "Went Well",
-                    icon: "checkmark.circle.fill",
-                    tint: .green
-                )
-                outcomeButton(
-                    index: index,
-                    outcome: .hold,
-                    title: "Hold",
-                    icon: "pause.circle.fill",
-                    tint: .orange
-                )
-                outcomeButton(
-                    index: index,
-                    outcome: .reduce,
-                    title: "Reduce",
-                    icon: "arrow.down.circle.fill",
-                    tint: .red
-                )
+                outcomeButton(index: index, outcome: .wentWell, title: "Went Well", icon: "checkmark.circle.fill", tint: .green)
+                outcomeButton(index: index, outcome: .hold, title: "Hold", icon: "pause.circle.fill", tint: .orange)
+                outcomeButton(index: index, outcome: .reduce, title: "Reduce", icon: "arrow.down.circle.fill", tint: .red)
             }
 
-            // Live preview of what next workout's weight will be
             if let outcome = draft.outcome {
                 let preview = ProgressionEngine.previewNextSession(
                     from: draft.exercise.progressionState(program: program),
@@ -266,29 +227,62 @@ struct ActiveWorkoutView: View {
                 )
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.right.circle")
-                        .font(.caption)
                     Text(nextSessionPreviewText(draft: draft, outcome: outcome, preview: preview))
-                        .font(.caption.weight(.medium))
+                    Spacer(minLength: 0)
                 }
+                .font(.caption.weight(.medium))
                 .foregroundStyle(outcomeTint(outcome))
-                .padding(.top, 2)
             }
         }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(18)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(
-                    draft.outcome != nil ? outcomeTint(draft.outcome!).opacity(0.45) : Color.clear,
-                    lineWidth: 1.5
-                )
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(draft.outcome.map { outcomeTint($0).opacity(0.5) } ?? .clear, lineWidth: 1.5)
         )
+    }
+
+    @ViewBuilder
+    private func statusIcon(for draft: ActiveExerciseDraft) -> some View {
+        if let outcome = draft.outcome {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(outcomeTint(outcome))
+                .font(.title3)
+        } else if draft.setsCompleted {
+            Image(systemName: "record.circle.fill")
+                .foregroundStyle(Color.accentColor)
+                .font(.title3)
+        } else {
+            Image(systemName: "circle")
+                .foregroundStyle(Color(.tertiaryLabel))
+                .font(.title3)
+        }
+    }
+
+    private func subtitle(for draft: ActiveExerciseDraft) -> String {
+        let warmups = draft.exercise.warmupSteps.count
+        var parts: [String] = []
+        if !draft.exercise.setsRepsLabel.isEmpty { parts.append(draft.exercise.setsRepsLabel) }
+        parts.append(warmups == 0 ? "No warm-up" : "\(warmups) warm-up set\(warmups == 1 ? "" : "s")")
+        parts.append("Rest \(SetPlanner.formatDuration(draft.exercise.restSeconds))")
+        return parts.joined(separator: " · ")
+    }
+
+    private func stepButton(systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.headline)
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 44, height: 44)
+                .background(Color(.tertiarySystemFill), in: Circle())
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
     private func goButton(for index: Int) -> some View {
         let draft = drafts[index]
-        let warmupCount = draft.exercise.warmupSteps.count
+        let done = draft.setsCompleted
 
         Button {
             runnerTarget = RunnerTarget(
@@ -298,19 +292,17 @@ struct ActiveWorkoutView: View {
                 sets: draft.exercise.setPlan(workingWeight: draft.actualWeight, program: program)
             )
         } label: {
-            HStack {
-                Image(systemName: draft.setsCompleted ? "checkmark.circle.fill" : "play.fill")
-                Text(draft.setsCompleted ? "Sets Done · Go Again" : "Go")
-                    .fontWeight(.semibold)
-                Spacer()
-                Text(warmupCount == 0 ? "No warm-up" : "\(warmupCount) warm-up set\(warmupCount == 1 ? "" : "s")")
-                    .font(.caption)
-                    .opacity(0.8)
-            }
-            .padding(.vertical, 4)
+            Label(done ? "Sets Done · Go Again" : "Go", systemImage: done ? "checkmark" : "play.fill")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .foregroundStyle(done ? Color.green : Color.white)
+                .background(
+                    done ? AnyShapeStyle(Color(.tertiarySystemFill)) : AnyShapeStyle(Color.accentColor),
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                )
         }
-        .buttonStyle(.bordered)
-        .tint(draft.setsCompleted ? .green : .accentColor)
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
@@ -325,11 +317,7 @@ struct ActiveWorkoutView: View {
 
         Button {
             withAnimation(.easeInOut(duration: 0.15)) {
-                if isSelected {
-                    drafts[index].outcome = nil
-                } else {
-                    drafts[index].outcome = outcome
-                }
+                drafts[index].outcome = isSelected ? nil : outcome
             }
         } label: {
             VStack(spacing: 4) {
@@ -341,38 +329,59 @@ struct ActiveWorkoutView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
+            .foregroundStyle(isSelected ? tint : .secondary)
             .background(
-                isSelected ? tint.opacity(0.18) : Color(.tertiarySystemGroupedBackground),
+                isSelected ? AnyShapeStyle(tint.opacity(0.15)) : AnyShapeStyle(Color(.tertiarySystemFill)),
                 in: RoundedRectangle(cornerRadius: 12, style: .continuous)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(isSelected ? tint : Color.clear, lineWidth: 1.5)
+                    .strokeBorder(isSelected ? tint : .clear, lineWidth: 1.5)
             )
-            .foregroundStyle(isSelected ? tint : .primary)
         }
         .buttonStyle(.plain)
     }
 
+    // MARK: - Footer
+
     private var finishFooter: some View {
-        VStack(spacing: 0) {
-            Divider()
-            Button {
-                if ratedCount < drafts.count {
-                    showIncompleteAlert = true
-                } else {
-                    finalizeWorkout()
-                }
-            } label: {
-                Text(allRated ? "Finish Workout" : "Finish Workout (\(ratedCount)/\(drafts.count))")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+        Button {
+            if ratedCount < drafts.count {
+                showIncompleteAlert = true
+            } else {
+                finalizeWorkout()
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(ratedCount == 0)
-            .padding(16)
-            .background(Color(.secondarySystemGroupedBackground))
+        } label: {
+            Label(
+                allRated ? "Finish Workout" : "Finish Workout (\(ratedCount)/\(drafts.count))",
+                systemImage: allRated ? "flag.checkered" : "checkmark"
+            )
+            .font(.title3.weight(.semibold))
+            .frame(maxWidth: .infinity)
+            .frame(height: 58)
+            .foregroundStyle(ratedCount == 0 ? Color(.tertiaryLabel) : .white)
+            .background(
+                ratedCount == 0 ? Color(.tertiarySystemFill) : (allRated ? Color.green : Color.accentColor),
+                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+            )
+        }
+        .buttonStyle(.plain)
+        .disabled(ratedCount == 0)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func reasonColor(_ reason: PrescriptionReason) -> Color {
+        switch reason {
+        case .progressedEveryWorkout, .progressedAfterInterval:
+            return .green
+        case .heldFromLastSession:
+            return .orange
+        case .reducedByPercentage:
+            return .red
+        case .startingWeight, .waitingForInterval, .manualCarryOver:
+            return .secondary
         }
     }
 
