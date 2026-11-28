@@ -205,6 +205,7 @@ struct TodayView: View {
                         .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("start-workout")
                 .padding(.top, 4)
             }
         }

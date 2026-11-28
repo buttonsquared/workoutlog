@@ -38,10 +38,18 @@
 		A10000260000000000000001 /* RestAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000260000000000000001 /* RestAlarm.swift */; };
 		A10000270000000000000001 /* ExerciseRunnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000270000000000000001 /* ExerciseRunnerView.swift */; };
 		A20000040000000000000001 /* SetPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000040000000000000001 /* SetPlanTests.swift */; };
+		A30000010000000000000001 /* WorkoutLogUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000010000000000000001 /* WorkoutLogUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		C20000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000010000000000000001;
+			remoteInfo = WorkoutLog;
+		};
+		C30000010000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D00000010000000000000001 /* Project object */;
 			proxyType = 1;
@@ -84,6 +92,8 @@
 		B10000260000000000000001 /* RestAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestAlarm.swift; sourceTree = "<group>"; };
 		B10000270000000000000001 /* ExerciseRunnerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseRunnerView.swift; sourceTree = "<group>"; };
 		B20000040000000000000001 /* SetPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetPlanTests.swift; sourceTree = "<group>"; };
+		B00000030000000000000001 /* WorkoutLogUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutLogUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B30000010000000000000001 /* WorkoutLogUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLogUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,6 +111,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -109,6 +126,7 @@
 			children = (
 				G10000010000000000000001 /* WorkoutLog */,
 				G20000010000000000000001 /* WorkoutLogTests */,
+				G30000010000000000000001 /* WorkoutLogUITests */,
 				G00000020000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -118,6 +136,7 @@
 			children = (
 				B00000010000000000000001 /* WorkoutLog.app */,
 				B00000020000000000000001 /* WorkoutLogTests.xctest */,
+				B00000030000000000000001 /* WorkoutLogUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -231,6 +250,14 @@
 			path = WorkoutLogTests;
 			sourceTree = "<group>";
 		};
+		G30000010000000000000001 /* WorkoutLogUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B30000010000000000000001 /* WorkoutLogUITests.swift */,
+			);
+			path = WorkoutLogUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -269,6 +296,23 @@
 			productReference = B00000020000000000000001 /* WorkoutLogTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		E30000010000000000000001 /* WorkoutLogUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H30000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLogUITests" */;
+			buildPhases = (
+				S30000010000000000000001 /* Sources */,
+				F30000010000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T30000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = WorkoutLogUITests;
+			productName = WorkoutLogUITests;
+			productReference = B00000030000000000000001 /* WorkoutLogUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -283,6 +327,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					E20000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = E10000010000000000000001;
+					};
+					E30000010000000000000001 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = E10000010000000000000001;
 					};
@@ -303,6 +351,7 @@
 			targets = (
 				E10000010000000000000001 /* WorkoutLog */,
 				E20000010000000000000001 /* WorkoutLogTests */,
+				E30000010000000000000001 /* WorkoutLogUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -370,6 +419,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		S30000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A30000010000000000000001 /* WorkoutLogUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -377,6 +434,11 @@
 			isa = PBXTargetDependency;
 			target = E10000010000000000000001 /* WorkoutLog */;
 			targetProxy = C20000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		T30000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000010000000000000001 /* WorkoutLog */;
+			targetProxy = C30000010000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -597,6 +659,42 @@
 			};
 			name = Release;
 		};
+		K30000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7F383276VW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WorkoutLog;
+			};
+			name = Debug;
+		};
+		K30000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7F383276VW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffgardner.workoutlog.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WorkoutLog;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -623,6 +721,15 @@
 			buildConfigurations = (
 				K20000010000000000000001 /* Debug */,
 				K20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H30000010000000000000001 /* Build configuration list for PBXNativeTarget "WorkoutLogUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K30000010000000000000001 /* Debug */,
+				K30000020000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

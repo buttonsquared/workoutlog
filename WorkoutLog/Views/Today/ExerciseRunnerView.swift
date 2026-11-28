@@ -117,6 +117,7 @@ struct ExerciseRunnerView: View {
                     .foregroundStyle(done ? .green : .secondary)
 
                 Text(SetPlanner.formatDuration(remaining))
+                    .accessibilityIdentifier("rest-timer")
                     .font(.system(size: 72, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(done ? .green : .primary)
                     .contentTransition(.numericText(countsDown: true))
@@ -130,7 +131,9 @@ struct ExerciseRunnerView: View {
 
                 HStack(spacing: 10) {
                     secondaryPill("+30s") { addRest(30) }
+                        .accessibilityIdentifier("rest-add30")
                     secondaryPill(done ? "Dismiss" : "Skip Rest") { stopRest() }
+                        .accessibilityIdentifier("rest-skip")
                 }
                 .padding(.top, 8)
             }
@@ -166,9 +169,11 @@ struct ExerciseRunnerView: View {
                 .font(.caption.weight(.bold))
                 .tracking(1)
                 .foregroundStyle(set.isWarmup ? Color.orange : Color.accentColor)
+                .accessibilityIdentifier("current-set-kind")
 
             Text(WeightFormatter.format(set.weight, unit: unit))
                 .font(.system(size: 46, weight: .bold, design: .rounded).monospacedDigit())
+                .accessibilityIdentifier("current-set-weight")
 
             HStack(spacing: 8) {
                 Text(set.repsDisplay)
@@ -255,6 +260,7 @@ struct ExerciseRunnerView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("runner-next")
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 8)

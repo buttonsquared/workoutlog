@@ -191,6 +191,7 @@ struct ExerciseEditorSheet: View {
                     }
                     .fontWeight(.semibold)
                     .disabled(!canSave)
+                    .accessibilityIdentifier("editor-save")
                 }
             }
             .onAppear(perform: loadInitialValues)
@@ -230,6 +231,7 @@ struct ExerciseEditorSheet: View {
                     Label("Use Bar ×10, 50% ×5, 75% ×3", systemImage: "wand.and.stars")
                         .font(.body.weight(.semibold))
                 }
+                .accessibilityIdentifier("warmup-preset")
             }
 
             ForEach(Array(warmups.enumerated()), id: \.element.id) { idx, _ in

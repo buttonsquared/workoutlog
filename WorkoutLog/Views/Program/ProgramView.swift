@@ -152,6 +152,8 @@ struct ProgramView: View {
                                 guard !isReordering else { return }
                                 editingExercise = exercise
                             }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("exercise-row-\(exercise.name)")
                             .accessibilityAddTraits(.isButton)
                         }
                         .onDelete(perform: deleteExercises)

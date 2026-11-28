@@ -203,6 +203,7 @@ struct ActiveWorkoutView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("weight-\(draft.exercise.name)")
 
                 stepButton(systemImage: "plus") {
                     drafts[index].actualWeight += draft.roundingIncrement
@@ -303,6 +304,7 @@ struct ActiveWorkoutView: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("go-\(draft.exercise.name)")
     }
 
     @ViewBuilder
@@ -340,6 +342,7 @@ struct ActiveWorkoutView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("rate-\(outcome.rawValue)-\(drafts[index].exercise.name)")
     }
 
     // MARK: - Footer
@@ -367,6 +370,7 @@ struct ActiveWorkoutView: View {
         }
         .buttonStyle(.plain)
         .disabled(ratedCount == 0)
+        .accessibilityIdentifier("finish-workout")
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .background(Color(.systemGroupedBackground))

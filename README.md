@@ -31,5 +31,5 @@ Running on a physical iPhone requires a signing team (Signing & Capabilities in 
 
 ## Running Unit Tests
 
-- In Xcode: press **⌘U** to run `WorkoutLogTests`.
+- In Xcode: press **⌘U** to run `WorkoutLogTests` (logic) and `WorkoutLogUITests` (screens). The UI tests launch the app with `-uiTesting`, which uses a throwaway in-memory store and skips the notification prompt, so they never touch real data. They take about 2 minutes.
 - From the command line (pure Swift core engine, including the warm-up and set-plan logic in `WorkoutLog/Core/SetPlan.swift`): `swift test`

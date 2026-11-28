@@ -39,6 +39,16 @@
                ReferencedContainer = "container:WorkoutLog.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E30000010000000000000001"
+               BuildableName = "WorkoutLogUITests.xctest"
+               BlueprintName = "WorkoutLogUITests"
+               ReferencedContainer = "container:WorkoutLog.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

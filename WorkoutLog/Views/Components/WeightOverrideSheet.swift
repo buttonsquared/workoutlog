@@ -58,6 +58,7 @@ struct WeightOverrideSheet: View {
 
                 VStack(spacing: 0) {
                     TextField("0", text: $textValue)
+                        .accessibilityIdentifier("override-weight-field")
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.center)
                         .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
@@ -127,6 +128,7 @@ struct WeightOverrideSheet: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(delta < 0 ? Color.orange : Color.accentColor)
+                .accessibilityIdentifier("quick-\(Int(delta))")
             }
         }
     }
@@ -143,6 +145,7 @@ struct WeightOverrideSheet: View {
                 .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("override-done")
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .background(Color(.systemGroupedBackground))
