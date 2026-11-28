@@ -43,7 +43,7 @@ struct ExerciseEditorSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Exercise Details") {
+                Section {
                     TextField("Exercise Name (e.g., Squat)", text: $name)
                     TextField("Sets × Reps (e.g., 3×5)", text: $setsRepsLabel)
 
@@ -57,6 +57,8 @@ struct ExerciseEditorSheet: View {
                         Text(effectiveUnit.displayName)
                             .foregroundStyle(.secondary)
                     }
+                } header: {
+                    sectionHeader("Exercise Details")
                 }
 
                 Section {
@@ -93,7 +95,7 @@ struct ExerciseEditorSheet: View {
                         }
                     }
                 } header: {
-                    Text("Weight Progression Rule")
+                    sectionHeader("Weight Progression Rule")
                 } footer: {
                     Text(progressionFooterText)
                 }
@@ -148,12 +150,12 @@ struct ExerciseEditorSheet: View {
                         }
                     }
                 } header: {
-                    Text("Workout Days")
+                    sectionHeader("Workout Days")
                 } footer: {
                     Text("Weight and progression are shared across every day you select. Completing this exercise on one day updates its weight for the next day you do it.")
                 }
 
-                Section("Optional Overrides") {
+                Section {
                     Toggle("Custom Unit", isOn: $useCustomUnit)
                     if useCustomUnit {
                         Picker("Unit", selection: $customUnit) {
@@ -171,6 +173,8 @@ struct ExerciseEditorSheet: View {
                             Text("Nearest 1 \(effectiveUnit.displayName)").tag(1.0)
                         }
                     }
+                } header: {
+                    sectionHeader("Optional Overrides")
                 }
             }
             .navigationTitle(isEditing ? "Edit Exercise" : "Add Exercise")
@@ -206,9 +210,16 @@ struct ExerciseEditorSheet: View {
     private var warmupSection: some View {
         Section {
             if warmups.isEmpty {
-                Text("No warm-up. You'll go straight to your working sets.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    Image(systemName: "circle.dashed")
+                        .font(.title3)
+                        .foregroundStyle(Color(.tertiaryLabel))
+                    Text("No warm-up. You'll go straight to your working sets.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 4)
+
                 Button {
                     warmups = [
                         WarmupStep(load: .bar, reps: 10),
@@ -217,11 +228,12 @@ struct ExerciseEditorSheet: View {
                     ]
                 } label: {
                     Label("Use Bar ×10, 50% ×5, 75% ×3", systemImage: "wand.and.stars")
+                        .font(.body.weight(.semibold))
                 }
             }
 
-            ForEach($warmups) { $step in
-                warmupRow(step: $step)
+            ForEach(Array(warmups.enumerated()), id: \.element.id) { idx, _ in
+                warmupRow(index: idx)
             }
             .onDelete { warmups.remove(atOffsets: $0) }
             .onMove { warmups.move(fromOffsets: $0, toOffset: $1) }
@@ -233,52 +245,92 @@ struct ExerciseEditorSheet: View {
                     : WarmupStep(load: .percent(min(0.95, lastPercent + 0.25)), reps: 3)
                 warmups.append(next)
             } label: {
-                Label("Add Warm-up Set", systemImage: "plus.circle")
+                Label("Add Warm-up Set", systemImage: "plus.circle.fill")
+                    .font(.body.weight(.semibold))
+            }
+
+            if !warmups.isEmpty {
+                planPreview
             }
         } header: {
-            Text("Warm-up")
+            sectionHeader("Warm-up")
         } footer: {
             if !warmups.isEmpty {
-                Text(warmupPreviewText)
+                Text("Swipe left on a set to delete it. Bar weight is \(WeightFormatter.format(program.barWeight, unit: program.defaultWeightUnit)) (change in Program › Defaults).")
             }
         }
     }
 
     @ViewBuilder
-    private func warmupRow(step: Binding<WarmupStep>) -> some View {
-        let isBar = step.wrappedValue.load == .bar
-        let percentBinding = Binding<Int>(
-            get: {
-                if case .percent(let p) = step.wrappedValue.load { return Int((p * 100).rounded()) }
-                return 50
-            },
-            set: { step.wrappedValue.load = .percent(Double($0) / 100) }
-        )
+    private func warmupRow(index: Int) -> some View {
+        if warmups.indices.contains(index) {
+            let step = $warmups[index]
+            let isBar = step.wrappedValue.load == .bar
+            let percentBinding = Binding<Int>(
+                get: {
+                    if case .percent(let p) = step.wrappedValue.load { return Int((p * 100).rounded()) }
+                    return 50
+                },
+                set: { step.wrappedValue.load = .percent(Double($0) / 100) }
+            )
+            let weight = SetPlanner.warmupWeight(
+                for: step.wrappedValue.load,
+                workingWeight: parsedWeight,
+                barWeight: program.barWeight,
+                roundingIncrement: effectiveRounding
+            )
 
-        VStack(alignment: .leading, spacing: 8) {
-            Picker("Load", selection: Binding<Bool>(
-                get: { isBar },
-                set: { step.wrappedValue.load = $0 ? .bar : .percent(0.5) }
-            )) {
-                Text("Empty Bar").tag(true)
-                Text("% of Working").tag(false)
-            }
-            .pickerStyle(.segmented)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 12) {
+                    Text("\(index + 1)")
+                        .font(.subheadline.weight(.bold).monospacedDigit())
+                        .foregroundStyle(.orange)
+                        .frame(width: 28, height: 28)
+                        .background(Color.orange.opacity(0.14), in: Circle())
 
-            if !isBar {
-                Stepper(value: percentBinding, in: 5...100, step: 5) {
-                    Text("\(percentBinding.wrappedValue)% of working weight")
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("WARM-UP \(index + 1)")
+                            .font(.caption.weight(.bold))
+                            .tracking(1)
+                            .foregroundStyle(.orange)
+                        Text(isBar ? "Empty bar" : "\(percentBinding.wrappedValue)% of working")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+
+                    Text("\(WeightFormatter.format(weight)) × \(step.wrappedValue.reps)")
+                        .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
+                }
+
+                Picker("Load", selection: Binding<Bool>(
+                    get: { isBar },
+                    set: { step.wrappedValue.load = $0 ? .bar : .percent(0.5) }
+                )) {
+                    Text("Empty Bar").tag(true)
+                    Text("% of Working").tag(false)
+                }
+                .pickerStyle(.segmented)
+
+                if !isBar {
+                    Stepper(value: percentBinding, in: 5...100, step: 5) {
+                        Text("\(percentBinding.wrappedValue)% of working weight")
+                            .font(.subheadline)
+                    }
+                }
+
+                Stepper(value: step.reps, in: 1...30) {
+                    Text("\(step.wrappedValue.reps) reps")
+                        .font(.subheadline)
                 }
             }
-
-            Stepper(value: step.reps, in: 1...30) {
-                Text("\(step.wrappedValue.reps) reps")
-            }
+            .padding(.vertical, 6)
         }
-        .padding(.vertical, 4)
     }
 
-    private var warmupPreviewText: String {
+    /// Mirrors the Go screen's set checklist so you can see exactly what you'll do.
+    private var planPreview: some View {
         let plan = SetPlanner.plan(
             warmups: warmups,
             setsRepsLabel: setsRepsLabel,
@@ -288,39 +340,73 @@ struct ExerciseEditorSheet: View {
             warmupRestSeconds: warmupRestSeconds,
             workingRestSeconds: restSeconds
         )
-        let warmText = plan.filter(\.isWarmup)
-            .map { "\(WeightFormatter.format($0.weight)) × \($0.reps ?? 0)" }
-            .joined(separator: " → ")
-        return "At \(WeightFormatter.format(parsedWeight, unit: effectiveUnit)): \(warmText) → working \(setsRepsLabel). Bar weight is \(WeightFormatter.format(program.barWeight, unit: program.defaultWeightUnit)) (change in Program › Defaults)."
+
+        return VStack(alignment: .leading, spacing: 0) {
+            Text("AT \(WeightFormatter.format(parsedWeight, unit: effectiveUnit).uppercased())")
+                .font(.caption.weight(.bold))
+                .tracking(1)
+                .foregroundStyle(Color.accentColor)
+                .padding(.bottom, 6)
+
+            ForEach(Array(plan.enumerated()), id: \.offset) { idx, set in
+                HStack(spacing: 12) {
+                    Image(systemName: "circle")
+                        .font(.subheadline)
+                        .foregroundStyle(set.isWarmup ? Color.orange : Color.accentColor)
+                    Text(set.isWarmup ? "Warm-up · \(set.loadLabel)" : "Working set")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("\(WeightFormatter.format(set.weight)) × \(set.reps.map(String.init) ?? set.repsText ?? "")")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 7)
+
+                if idx < plan.count - 1 {
+                    Divider().padding(.leading, 30)
+                }
+            }
+        }
+        .padding(.vertical, 6)
     }
 
     private var restSection: some View {
         Section {
             if !warmups.isEmpty {
-                Stepper(value: $warmupRestSeconds, in: 0...900, step: 15) {
-                    HStack {
-                        Text("Between Warm-up Sets")
-                        Spacer()
-                        Text(SetPlanner.formatDuration(warmupRestSeconds))
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                restRow(title: "Between Warm-up Sets", tint: .orange, seconds: $warmupRestSeconds)
             }
-            Stepper(value: $restSeconds, in: 0...900, step: 15) {
-                HStack {
-                    Text("Between Working Sets")
-                    Spacer()
-                    Text(SetPlanner.formatDuration(restSeconds))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                }
-            }
+            restRow(title: "Between Working Sets", tint: .accentColor, seconds: $restSeconds)
         } header: {
-            Text("Rest Timer")
+            sectionHeader("Rest Timer")
         } footer: {
-            Text("After you tap Next on a set, a timer starts and an alarm sounds when it's done, even if you're in another app. Default is 3:00.")
+            Text("After you tap Done on a set, a timer starts and an alarm sounds when it's done, even if you're in another app. Default is 3:00.")
         }
+    }
+
+    private func restRow(title: String, tint: Color, seconds: Binding<Int>) -> some View {
+        Stepper(value: seconds, in: 0...900, step: 15) {
+            HStack(spacing: 12) {
+                Image(systemName: "timer")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(tint)
+                    .frame(width: 28, height: 28)
+                    .background(tint.opacity(0.14), in: Circle())
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.subheadline)
+                    Text(SetPlanner.formatDuration(seconds.wrappedValue))
+                        .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
+                }
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title.uppercased())
+            .font(.caption.weight(.bold))
+            .tracking(1)
+            .foregroundStyle(.secondary)
     }
 
     private var progressionFooterText: String {
