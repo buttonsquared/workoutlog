@@ -16,15 +16,28 @@ struct HistoryView: View {
                     )
                 } else {
                     List {
-                        ForEach(sessions) { session in
-                            NavigationLink {
-                                SessionDetailView(session: session)
-                            } label: {
-                                sessionRow(session)
+                        ForEach(monthGroups, id: \.title) { group in
+                            Section {
+                                ForEach(group.sessions) { session in
+                                    NavigationLink {
+                                        SessionDetailView(session: session)
+                                    } label: {
+                                        sessionRow(session)
+                                    }
+                                }
+                                .onDelete { offsets in
+                                    deleteSessions(offsets.map { group.sessions[$0] })
+                                }
+                            } header: {
+                                Text(group.title.uppercased())
+                                    .font(.caption.weight(.bold))
+                                    .tracking(1)
+                                    .foregroundStyle(.secondary)
                             }
                         }
-                        .onDelete(perform: deleteSessions)
                     }
+                    .listStyle(.insetGrouped)
+                    .listSectionSpacing(20)
                 }
             }
             .navigationTitle("History")
@@ -37,11 +50,24 @@ struct HistoryView: View {
         let holdCount = entries.filter { $0.outcome == .hold }.count
         let reduceCount = entries.filter { $0.outcome == .reduce }.count
 
-        return HStack {
-            VStack(alignment: .leading, spacing: 4) {
+        let statusColor: Color = reduceCount > 0 ? .red : (holdCount > 0 ? .orange : .green)
+        var detail = "\(entries.count) exercise\(entries.count == 1 ? "" : "s")"
+        if session.durationSeconds >= 60 {
+            detail += " · \(session.durationSeconds / 60) min"
+        }
+
+        return HStack(spacing: 12) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.title3)
+                .foregroundStyle(statusColor)
+
+            VStack(alignment: .leading, spacing: 3) {
                 Text(session.templateName)
-                    .font(.headline)
+                    .font(.body.weight(.semibold))
                 Text(session.completedAt.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -60,7 +86,25 @@ struct HistoryView: View {
                 }
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
+    }
+
+    private struct MonthGroup {
+        let title: String
+        let sessions: [WorkoutSession]
+    }
+
+    private var monthGroups: [MonthGroup] {
+        var groups: [MonthGroup] = []
+        for session in sessions {
+            let title = session.completedAt.formatted(.dateTime.month(.wide).year())
+            if let last = groups.last, last.title == title {
+                groups[groups.count - 1] = MonthGroup(title: title, sessions: last.sessions + [session])
+            } else {
+                groups.append(MonthGroup(title: title, sessions: [session]))
+            }
+        }
+        return groups
     }
 
     private func outcomeBadge(count: Int, color: Color, icon: String) -> some View {
@@ -76,9 +120,9 @@ struct HistoryView: View {
         .background(color.opacity(0.14), in: Capsule())
     }
 
-    private func deleteSessions(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(sessions[index])
+    private func deleteSessions(_ toDelete: [WorkoutSession]) {
+        for session in toDelete {
+            modelContext.delete(session)
         }
         try? modelContext.save()
     }
