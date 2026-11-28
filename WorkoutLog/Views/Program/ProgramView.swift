@@ -37,7 +37,7 @@ struct ProgramView: View {
                     }
                     .padding(.vertical, 4)
                 } header: {
-                    Text("Workout Days of Week")
+                    sectionHeader("Workout Days of Week")
                 } footer: {
                     Text("If you miss a scheduled day, your rotation won't skip ahead — it carries over to the next workout day.")
                 }
@@ -50,18 +50,22 @@ struct ProgramView: View {
                         NavigationLink {
                             WorkoutTemplateEditorView(program: program, template: template)
                         } label: {
-                            HStack {
+                            HStack(spacing: 12) {
+                                Image(systemName: index == nextIndex ? "record.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(index == nextIndex ? Color.accentColor : Color(.tertiaryLabel))
+
                                 VStack(alignment: .leading, spacing: 3) {
                                     HStack(spacing: 8) {
                                         Text(template.name)
-                                            .font(.headline)
+                                            .font(.body.weight(.semibold))
                                         if index == nextIndex {
                                             Text("Next Up")
                                                 .font(.caption2.weight(.bold))
-                                                .foregroundStyle(.white)
-                                                .padding(.horizontal, 7)
-                                                .padding(.vertical, 2)
-                                                .background(Color.accentColor, in: Capsule())
+                                                .foregroundStyle(Color.accentColor)
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 3)
+                                                .background(Color.accentColor.opacity(0.14), in: Capsule())
                                         }
                                     }
 
@@ -72,7 +76,7 @@ struct ProgramView: View {
                                 }
                                 Spacer()
                             }
-                            .padding(.vertical, 2)
+                            .padding(.vertical, 4)
                         }
                         .swipeActions(edge: .leading, allowsFullSwipe: true) {
                             if index != nextIndex {
@@ -92,9 +96,10 @@ struct ProgramView: View {
                         showAddDaySheet = true
                     } label: {
                         Label("Add Workout Day", systemImage: "plus.circle.fill")
+                            .font(.body.weight(.semibold))
                     }
                 } header: {
-                    Text("Rotation Order")
+                    sectionHeader("Rotation Order")
                 } footer: {
                     Text("Workouts alternate in this order. Tap a day to arrange its exercises, or swipe right to set it as Next Up.")
                 }
@@ -113,21 +118,11 @@ struct ProgramView: View {
 
                             HStack(alignment: .center, spacing: 12) {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 6) {
-                                        Text(exercise.name)
-                                            .font(.headline)
-                                            .foregroundStyle(.primary)
-                                        if !exercise.setsRepsLabel.isEmpty {
-                                            Text(exercise.setsRepsLabel)
-                                                .font(.caption.weight(.semibold))
-                                                .foregroundStyle(.secondary)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 2)
-                                                .background(Color(.tertiarySystemFill), in: Capsule())
-                                        }
-                                    }
+                                    Text(exercise.name)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(.primary)
 
-                                    Text(exercise.ruleSummary(program: program))
+                                    Text(exerciseDetail(exercise))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
 
@@ -138,14 +133,20 @@ struct ProgramView: View {
 
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text(WeightFormatter.format(prescription.weight, unit: unit))
-                                        .font(.headline.monospacedDigit())
+                                        .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
                                         .foregroundStyle(.primary)
                                     Text("Next target")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
+
+                                if !isReordering {
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(Color(.tertiaryLabel))
+                                }
                             }
-                            .padding(.vertical, 2)
+                            .padding(.vertical, 4)
                             .contentShape(Rectangle())
                             .onTapGesture {
                                 guard !isReordering else { return }
@@ -161,10 +162,11 @@ struct ProgramView: View {
                         showAddExercise = true
                     } label: {
                         Label("Add Exercise", systemImage: "plus.circle.fill")
+                            .font(.body.weight(.semibold))
                     }
                 } header: {
                     HStack {
-                        Text("Exercises")
+                        sectionHeader("Exercises")
                         Spacer()
                         if program.orderedExercises.count > 1 || isReordering {
                             Button {
@@ -185,7 +187,7 @@ struct ProgramView: View {
                     Text("Set up each exercise and its weight progression here, then assign it to one or more workout days. Press and drag (or tap Reorder) to sort; tap any day above to set that day's specific exercise order.")
                 }
 
-                Section("Defaults") {
+                Section {
                     Picker("Default Unit", selection: Binding(
                         get: { program.defaultWeightUnit },
                         set: { newUnit in
@@ -231,8 +233,12 @@ struct ProgramView: View {
                     .onChange(of: program.deloadPercentage) { _, _ in
                         try? modelContext.save()
                     }
+                } header: {
+                    sectionHeader("Defaults")
                 }
             }
+            .listStyle(.insetGrouped)
+            .listSectionSpacing(20)
             .environment(\.editMode, $editMode)
             .navigationTitle("Program")
             .toolbar {
@@ -302,6 +308,23 @@ struct ProgramView: View {
                 }
             }
         }
+    }
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title.uppercased())
+            .font(.caption.weight(.bold))
+            .tracking(1)
+            .foregroundStyle(.secondary)
+    }
+
+    private func exerciseDetail(_ exercise: Exercise) -> String {
+        var parts: [String] = []
+        if !exercise.setsRepsLabel.isEmpty { parts.append(exercise.setsRepsLabel) }
+        parts.append(exercise.ruleSummary(program: program))
+        let warmups = exercise.warmupSteps.count
+        if warmups > 0 { parts.append("\(warmups) warm-up\(warmups == 1 ? "" : "s")") }
+        parts.append("Rest \(SetPlanner.formatDuration(exercise.restSeconds))")
+        return parts.joined(separator: " · ")
     }
 
     private func exerciseSummary(for template: WorkoutTemplate) -> String {
