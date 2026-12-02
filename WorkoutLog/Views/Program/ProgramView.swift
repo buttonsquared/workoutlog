@@ -238,6 +238,43 @@ struct ProgramView: View {
                 } header: {
                     sectionHeader("Defaults")
                 }
+
+                Section {
+                    if let supportURL = URL(string: "https://buttonsquared.github.io/workoutlog/support.html") {
+                        Link(destination: supportURL) {
+                            HStack {
+                                Label("Support & FAQ", systemImage: "questionmark.circle")
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(Color(.tertiaryLabel))
+                            }
+                        }
+                        .foregroundStyle(.primary)
+                    }
+
+                    if let privacyURL = URL(string: "https://buttonsquared.github.io/workoutlog/privacy.html") {
+                        Link(destination: privacyURL) {
+                            HStack {
+                                Label("Privacy Policy", systemImage: "hand.raised")
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(Color(.tertiaryLabel))
+                            }
+                        }
+                        .foregroundStyle(.primary)
+                    }
+
+                    HStack {
+                        Text("Version")
+                        Spacer()
+                        Text(appVersionLabel)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    sectionHeader("About")
+                }
             }
             .listStyle(.insetGrouped)
             .listSectionSpacing(20)
@@ -317,6 +354,13 @@ struct ProgramView: View {
             .font(.caption.weight(.bold))
             .tracking(1)
             .foregroundStyle(.secondary)
+    }
+
+    private var appVersionLabel: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = info?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
     }
 
     private func exerciseDetail(_ exercise: Exercise) -> String {

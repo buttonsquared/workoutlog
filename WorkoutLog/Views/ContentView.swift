@@ -70,7 +70,7 @@ private struct OnboardingView: View {
                             .foregroundStyle(Color.accentColor)
                             .padding(.top, 6)
 
-                        Text("Workout Log")
+                        Text("Pump It")
                             .font(.largeTitle.bold())
 
                         Text("Smart A/B rotation that carries over missed days and adjusts your weights automatically.")
