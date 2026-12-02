@@ -74,7 +74,7 @@ final class WorkoutLogUITests: XCTestCase {
 
     func testWelcomeScreenShowsFeaturesAndBothStartOptions() {
         waitFor(text("WELCOME"))
-        XCTAssertTrue(text("Pump It").exists)
+        XCTAssertTrue(text("Rock Hard!").exists)
         XCTAssertTrue(text("Carry-Over Rotation").exists)
         XCTAssertTrue(text("Warm-ups & Rest Timer").exists)
         XCTAssertTrue(text("Flexible Progression").exists)

@@ -62,7 +62,7 @@ struct TodayView: View {
                 .padding(.vertical, 12)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Pump It")
+            .navigationTitle("Rock Hard!")
             .onAppear {
                 referenceDate = Date()
             }
