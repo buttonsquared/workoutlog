@@ -1,7 +1,7 @@
 # Google Play Console Submission Guide — Rock Hard!
 
 Account: `buttonsquared@gmail.com` (Personal account, Account ID: `5338861570521834296`)  
-Package ID: `com.buttonsquared.workoutlog`  
+Package ID: `com.buttonsquared.rockhard`  
 Release Bundle: `android/app/build/outputs/bundle/release/app-release.aab`
 
 ---

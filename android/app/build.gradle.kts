@@ -18,7 +18,7 @@ android {
   namespace = "com.buttonsquared.workoutlog"
   compileSdk = 36
   defaultConfig {
-    applicationId = "com.buttonsquared.workoutlog"
+    applicationId = "com.buttonsquared.rockhard"
     minSdk = 26
     targetSdk = 36
     versionCode = 2
